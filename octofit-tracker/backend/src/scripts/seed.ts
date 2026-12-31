@@ -39,8 +39,17 @@ export async function seed() {
       { $set: { name: 'Codecats', mascot: 'Octo' } },
       { upsert: true, new: true, setDefaultsOnInsert: true },
     );
+    await Team.findOneAndUpdate(
+      { name: 'Bugcats' },
+      { $set: { name: 'Bugcats', mascot: 'Debug' } },
+      { upsert: true, new: true, setDefaultsOnInsert: true },
+    );
     const mona = await upsertDemoUser('Mona', 'mona@example.com', octocats._id, 'endurance');
     const hubot = await upsertDemoUser('Hubot', 'hubot@example.com', robocats._id, 'strength');
+    const bugcatTeam = await Team.findOne({ name: 'Bugcats' });
+    if (bugcatTeam) {
+      await upsertDemoUser('Copilot', 'copilot@example.com', bugcatTeam._id, 'mobility');
+    }
 
     const monaRunAt = new Date('2026-01-10T12:00:00.000Z');
     const hubotCycleAt = new Date('2026-01-11T12:00:00.000Z');
